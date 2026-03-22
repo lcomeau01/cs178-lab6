@@ -26,12 +26,14 @@ def serve_static(path):
 @app.route('/api/graph', methods=['POST'])
 def get_graph_data():
     try:
+        data = request.get_json()
+        print(data)
         print("Received request data")
 
         # TODO: Extract parameters from incoming request
-        year = 2010
-        operator = '>'
-        limit = 100
+        year = data['year']
+        operator = data['operator']
+        limit = data['limit']
         
         if year is not None and operator is not None:
             query = construct_query(year, operator, limit)
